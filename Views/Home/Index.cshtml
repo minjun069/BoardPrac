@@ -1,0 +1,84 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+@model List<(string content, string writer, int id, DateTime date) >
+
+<main>
+    <div id="sticky-box">
+        <form id="form-search" action="/Home/Search" methd="get">
+            <p>작성자</p><input />
+            <p>글</p><input />
+            <button id="btn-search" type="submit">검색</button>
+        </form>
+
+        <hr />
+
+        <form id="form-write" action="/Home/Write" method="post">
+            <p id="header-write">글 작성하기</p>
+            <input id="input-writer" type="text" name="writer" placeholder="이름">
+            <input id="input-content" type="text" name="content" placeholder="글">
+            <button id="btn-write" type="submit">작성</button>
+        </form>
+
+        <hr>
+
+    </div>
+
+    <section id="posts">
+        @foreach (var post in Model)
+        {
+            <div style="border: 1px solid; padding: 16px;">
+                <p>@post.id</p>
+                <p>@post.content</p>
+                <p>@post.writer</p>
+                <p>@post.date</p>
+            </div>
+        }
+    </section>
+
+
+</main>
+
+<script>
+
+</script>
+
+<style>
+    #sticky-box {
+        position: fixed;
+        width: 100%;
+        background-color: white;
+    }
+
+    #form-search {
+        display: flex;
+        flex-direction: row;
+    }
+    #form-write {
+        border: 2px solid;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+    }
+    #header-write {
+        padding: 8px
+    }
+
+    #posts {
+        padding-top: 500px;
+    }
+
+    #input-content {
+        height: 70px;
+        margin: 10px
+    }
+
+    #input-writer {
+        width: 50px;
+        height: 30px;
+        margin: 10px
+    }
+    #btn-write {
+        width: 50px
+    }
+</style>
