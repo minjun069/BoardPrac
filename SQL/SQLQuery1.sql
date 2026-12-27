@@ -1,0 +1,5 @@
+CREATE DATABASE Board;
+GO
+
+USE Board;
+GO
