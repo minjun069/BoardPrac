@@ -1,8 +1,7 @@
-﻿@{
-    ViewBag.Title = "Home";
-}
-@using Board.Models
+﻿@using Board.Models
 @model PostListViewModel
+
+<link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.css")" />
 
 <main>
     <div id="sticky-box">
@@ -11,13 +10,15 @@
             <p id="header-search" class="header">게시글 검색하기</p>
 
             <div id="box-search">
-                <p>작성자</p>
+                <label>작성자</label>
                 <input id="input-search-writer" type="text" name="writer" value="@Model.Writer" />
 
-                <p>글</p>
+                <label>글</label>
                 <input id="input-search-content" type="text" name="content" value="@Model.Content" />
 
-                <button id="btn-search" type="submit">검색</button>
+                <button id="btn-search" type="submit" class="btn btn-outline-secondary btn-sm">
+                    검색
+                </button>
             </div>
         </form>
 
@@ -25,9 +26,9 @@
 
         <form id="form-write">
             <p id="header-write" class="header">게시글 작성하기</p>
-            <input id="input-writer" type="text" name="writer" placeholder="이름">
+            <input id="input-writer" type="text" name="writer" placeholder="작성자">
             <input id="input-content" type="text" name="content" placeholder="글">
-            <button id="btn-write" type="submit">작성</button>
+            <button id="btn-write" type="submit" class="btn btn-outline-secondary btn-sm">작성</button>
         </form>
 
     </div>
@@ -62,6 +63,7 @@
             alert("글 작성에 실패했습니다.");
             return;
         }
+        // 페이지 이동 없이 PostList만 PartialView로 업데이트
         const result = await response.text();
         document.getElementById("posts").innerHTML = result;
         this.reset();
@@ -74,6 +76,10 @@
         margin: 0 auto;
     }
 
+    hr {
+        margin: 5px;
+    }
+
     #sticky-box {
         position: sticky;
         top: 0;
@@ -83,7 +89,7 @@
     }
 
     #form-search {
-        padding: 5px;
+        padding: 15px;
         display: flex;
         flex-direction: column;
         margin-bottom: 0;
@@ -108,7 +114,7 @@
     }
 
     #form-write {
-        padding: 5px;
+        padding: 15px;
         display: flex;
         flex-direction: column;
         margin-bottom: 0;
@@ -117,19 +123,12 @@
     .header {
         padding: 1px;
         margin: 0;
+        margin-bottom: 20px;
         font-weight: bold;
     }
 
-    #header-search {
-
-    }
-
-    #header-write {
-
-    }
-
     #input-writer {
-        width: 50px;
+        width: 100px;
         height: 30px;
         margin: 3px
     }
@@ -142,5 +141,9 @@
     #btn-write {
         margin-top: 10px;
         width: 50px
+    }
+
+    #btn-search {
+        margin-left: 10px;
     }
 </style>

@@ -80,8 +80,8 @@ namespace Board.Controllers
             conn.Open();
             string query = "INSERT INTO Posts(PostContent, PostWriter) VALUES (@Content, @Writer)";
             SqlCommand cmd = new SqlCommand(query, conn);
-            cmd.Parameters.Add("@Content", System.Data.SqlDbType.Text).Value = model.Content;
-            cmd.Parameters.Add("@Writer", System.Data.SqlDbType.VarChar, 30).Value = model.Writer;
+            cmd.Parameters.Add("@Content", System.Data.SqlDbType.NVarChar, -1).Value = model.Content;
+            cmd.Parameters.Add("@Writer", System.Data.SqlDbType.NVarChar, 30).Value = model.Writer;
             cmd.ExecuteNonQuery();
             conn.Close();
 

@@ -1,4 +1,4 @@
-@using Board.Models
+Ôªø@using Board.Models
 @model PostListViewModel
 
 @{
@@ -10,48 +10,62 @@
 <select id="select-cnt" form="form-search" name="cntperpage" onchange="this.form.submit()">
     @foreach (var cnt in new[] { 20, 10, 5 })
     {
-        <option value="@cnt" selected="@(Model.CntPerPage == cnt)">@(cnt)∞≥</option>
+        <option value="@cnt" selected="@(Model.CntPerPage == cnt)">@(cnt)Í∞ú</option>
     }
 </select>
 
+
 @foreach (var post in Model.Posts)
-{
-    <div style="border: 1px solid; padding: 16px;">
-        <p>±€ π¯»£ @post.Id | ¿€º∫¿œ¿⁄: @post.Date </p>
-        <p>¿€º∫¿⁄ - @post.Writer</p>
-        <p>@post.Content</p>
-    </div>
-}
+    {
+        <div class="border-bottom px-3 py-4 bg-white">
+            <div id="post" class="d-flex align-items-center gap-2">
+
+                <span class="fw-semibold">
+                    @post.Writer
+                </span>
+
+                <span class="small text-muted">
+                    @post.Date.ToString("yyyy-MM-dd tt h:mm")
+                </span>
+
+            </div>
+
+            <p class="mt-3 mb-0 lh-base text-break">
+                @post.Content
+            </p>
+        </div>
+    }
+    
 
 <div id="page-btns">
-    <button id="btn-prev" class="btn-page" form="form-search" name="curpage" value=1>√≥¿Ω</button>
-    <button id="btn-prev" class="btn-page" form="form-search" name="curpage" value="@(curPage - 1)">¿Ã¿¸</button>
+    <button id="btn-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value=1>Ï≤òÏùå</button>
+    <button id="btn-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@(curPage - 1)">Ïù¥Ï†Ñ</button>
     @for (int i = startPage; i <= endPage; i++)
     {
-        <button class="btn-page" form="form-search" name="curpage" value="@i">@i</button>
+        <button class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@i">@i</button>
     }
-    <button id="btn-next" class="btn-page" form="form-search" name="curpage" value="@(curPage + 1)">¥Ÿ¿Ω</button>
-    <button id="btn-prev" class="btn-page" form="form-search" name="curpage" value="@Model.PageCnt">∏∂¡ˆ∏∑</button>
+    <button id="btn-next" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@(curPage + 1)">Îã§Ïùå</button>
+    <button id="btn-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@Model.PageCnt">ÎßàÏßÄÎßâ</button>
 </div>
 
-<style>
-    #select-cnt {
-        display: block;
-        margin: 5px 0 5px auto;
-    }
 
-    #page-btns {
-        width: 100%;
-        margin-top: 5px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: row;
-    }
 
-    .btn-page {
-        height: 30px;
-        margin: 2px;
-    }
+    <style>
+        #select-cnt {
+            display: block;
+            margin: 5px 0 5px auto;
+        }
 
-</style>
+        #page-btns {
+            width: 100%;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+        }
+
+        .btn-page {
+            margin: 3px;
+        }
+    </style>

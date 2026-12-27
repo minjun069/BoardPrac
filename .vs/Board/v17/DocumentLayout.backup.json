@@ -3,19 +3,15 @@
   "WorkspaceRootPath": "C:\\projects\\BoardPrac\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|c:\\projects\\boardprac\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|c:\\projects\\boardprac\\views\\home\\_postlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|solutionrelative:views\\home\\_postlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|c:\\projects\\boardprac\\models\\viewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|solutionrelative:models\\viewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|c:\\projects\\boardprac\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|C:\\projects\\BoardPrac\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|c:\\projects\\boardprac\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E3E36818-B2D3-49B0-A6AF-7A8094AC59EA}|Board.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -26,58 +22,49 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "ViewModels.cs",
-              "DocumentMoniker": "C:\\projects\\BoardPrac\\Models\\ViewModels.cs",
-              "RelativeDocumentMoniker": "Models\\ViewModels.cs",
-              "ToolTip": "C:\\projects\\BoardPrac\\Models\\ViewModels.cs",
-              "RelativeToolTip": "Models\\ViewModels.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBYAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T07:52:43.78Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "_PostList.cshtml",
               "DocumentMoniker": "C:\\projects\\BoardPrac\\Views\\Home\\_PostList.cshtml",
               "RelativeDocumentMoniker": "Views\\Home\\_PostList.cshtml",
               "ToolTip": "C:\\projects\\BoardPrac\\Views\\Home\\_PostList.cshtml",
               "RelativeToolTip": "Views\\Home\\_PostList.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAADgAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-26T07:32:26.601Z",
+              "WhenOpened": "2026-12-27T22:54:04.096Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\projects\\BoardPrac\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\projects\\BoardPrac\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAABgAAAAAAAAAAAAAACkAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-24T04:48:42.778Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\projects\\BoardPrac\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
               "ToolTip": "C:\\projects\\BoardPrac\\Controllers\\HomeController.cs",
               "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAADMAAAAAAAAAAAAYwEgAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAgwCcAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-24T04:48:17.106Z",
+              "WhenOpened": "2026-12-27T22:52:58.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\projects\\BoardPrac\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\projects\\BoardPrac\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T22:43:08.428Z",
               "EditorCaption": ""
             }
           ]
