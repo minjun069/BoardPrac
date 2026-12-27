@@ -1,0 +1,57 @@
+@using Board.Models
+@model PostListViewModel
+
+@{
+    int curPage = Model.CurPage;
+    int startPage = (curPage - 1) / 10 * 10 + 1;
+    int endPage = Math.Min(startPage + 9, Model.PageCnt);
+}
+
+<select id="select-cnt" form="form-search" name="cntperpage" onchange="this.form.submit()">
+    @foreach (var cnt in new[] { 20, 10, 5 })
+    {
+        <option value="@cnt" selected="@(Model.CntPerPage == cnt)">@(cnt)개</option>
+    }
+</select>
+
+@foreach (var post in Model.Posts)
+{
+    <div style="border: 1px solid; padding: 16px;">
+        <p>글 번호 @post.Id | 작성일자: @post.Date </p>
+        <p>작성자 - @post.Writer</p>
+        <p>@post.Content</p>
+    </div>
+}
+
+<div id="page-btns">
+    <button id="btn-prev" class="btn-page" form="form-search" name="curpage" value=1>처음</button>
+    <button id="btn-prev" class="btn-page" form="form-search" name="curpage" value="@(curPage - 1)">이전</button>
+    @for (int i = startPage; i <= endPage; i++)
+    {
+        <button class="btn-page" form="form-search" name="curpage" value="@i">@i</button>
+    }
+    <button id="btn-next" class="btn-page" form="form-search" name="curpage" value="@(curPage + 1)">다음</button>
+    <button id="btn-prev" class="btn-page" form="form-search" name="curpage" value="@Model.PageCnt">마지막</button>
+</div>
+
+<style>
+    #select-cnt {
+        display: block;
+        margin: 5px 0 5px auto;
+    }
+
+    #page-btns {
+        width: 100%;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+    }
+
+    .btn-page {
+        height: 30px;
+        margin: 2px;
+    }
+
+</style>

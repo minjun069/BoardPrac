@@ -1,84 +1,146 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Home";
 }
-@model List<(string content, string writer, int id, DateTime date) >
+@using Board.Models
+@model PostListViewModel
 
 <main>
     <div id="sticky-box">
-        <form id="form-search" action="/Home/Search" methd="get">
-            <p>작성자</p><input />
-            <p>글</p><input />
-            <button id="btn-search" type="submit">검색</button>
+        
+        <form id="form-search" action="/Home/Index" method="get">
+            <p id="header-search" class="header">게시글 검색하기</p>
+
+            <div id="box-search">
+                <p>작성자</p>
+                <input id="input-search-writer" type="text" name="writer" value="@Model.Writer" />
+
+                <p>글</p>
+                <input id="input-search-content" type="text" name="content" value="@Model.Content" />
+
+                <button id="btn-search" type="submit">검색</button>
+            </div>
         </form>
 
         <hr />
 
-        <form id="form-write" action="/Home/Write" method="post">
-            <p id="header-write">글 작성하기</p>
+        <form id="form-write">
+            <p id="header-write" class="header">게시글 작성하기</p>
             <input id="input-writer" type="text" name="writer" placeholder="이름">
             <input id="input-content" type="text" name="content" placeholder="글">
             <button id="btn-write" type="submit">작성</button>
         </form>
 
-        <hr>
-
     </div>
 
     <section id="posts">
-        @foreach (var post in Model)
-        {
-            <div style="border: 1px solid; padding: 16px;">
-                <p>@post.id</p>
-                <p>@post.content</p>
-                <p>@post.writer</p>
-                <p>@post.date</p>
-            </div>
-        }
+        @Html.Partial("_PostList", Model)
     </section>
-
 
 </main>
 
 <script>
+    document.getElementById("form-search").addEventListener("submit", function (e) {
+        if (e.submitter?.name !== "curpage") return;
 
+        const target_page = e.submitter.value;
+        if (target_page < 1 || target_page > @Model.PageCnt) {
+            e.preventDefault()
+            alert("페이지 범위를 벗어났습니다.");
+            return;
+        }
+    });
+
+    document.getElementById("form-write").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const response = await fetch("/Home/Write", {
+            method: "POST",
+            body: new FormData(this)
+        });
+        if (response.ok) {
+            alert("글 작성에 성공했습니다.");
+        } else {
+            alert("글 작성에 실패했습니다.");
+            return;
+        }
+        const result = await response.text();
+        document.getElementById("posts").innerHTML = result;
+        this.reset();
+    });
 </script>
 
 <style>
+    main {
+        width: 65%;
+        margin: 0 auto;
+    }
+
     #sticky-box {
-        position: fixed;
+        position: sticky;
+        top: 0;
         width: 100%;
         background-color: white;
+        border: 2px solid;
     }
 
     #form-search {
-        display: flex;
-        flex-direction: row;
-    }
-    #form-write {
-        border: 2px solid;
-        padding: 16px;
+        padding: 5px;
         display: flex;
         flex-direction: column;
+        margin-bottom: 0;
     }
+
+    #box-search {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+    }
+
+    #input-search-writer {
+        height: 30px;
+        width: 50px;
+        margin-left: 5px;
+        margin-right: 20px;
+    }
+
+    #input-search-content {
+        height: 30px;
+        margin-left: 5px;
+    }
+
+    #form-write {
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+
+    .header {
+        padding: 1px;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    #header-search {
+
+    }
+
     #header-write {
-        padding: 8px
-    }
 
-    #posts {
-        padding-top: 500px;
-    }
-
-    #input-content {
-        height: 70px;
-        margin: 10px
     }
 
     #input-writer {
         width: 50px;
         height: 30px;
-        margin: 10px
+        margin: 3px
     }
+
+    #input-content {
+        height: 70px;
+        margin: 3px
+    }
+
     #btn-write {
+        margin-top: 10px;
         width: 50px
     }
 </style>

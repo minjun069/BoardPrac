@@ -1,111 +1,91 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Web;
-using System.Web.UI;
 using System.Web.Mvc;
-
-
-using Microsoft.Data.SqlClient;
-
+using System.Web.UI;
+using Board.Models;
 
 namespace Board.Controllers
 {
     public class HomeController : Controller
     {
+
         string connStr;
         SqlConnection conn;
-        List<(string content, string writer, int id, DateTime date)> posts;
 
-        public class PostModel
-        {
-            public string Writer { get; set; }
-            string content { get; set; }
-            string writer { get; set; }
-            int id { get; set; }
-            DateTime date { get; set; }
-
-        }
-
+        // 생성자 변수 초기화
         public HomeController()
         {
-            connStr = "Data Source=localhost;Initial Catalog=BoardDB;Integrated Security=True;Trust Server Certificate=True;";
+            connStr = "Data Source=localhost;Initial Catalog=Board;Integrated Security=True;Trust Server Certificate=True;";
             conn = new SqlConnection(connStr);
-            posts = new List<(string content, string writer, int id, DateTime date)>();
         }
 
-        [OutputCache(NoStore = true, Duration = 0, VaryByParam = "*", Location = OutputCacheLocation.None)]
-        public async Task<ActionResult> Index()
+        // Post 목록 로드
+        private PostListViewModel LoadPosts(PostListViewModel model)
         {
-            // DB 연결
             conn.Open();
+            const string query = @"
+                SELECT *, COUNT(*) OVER() AS PostCnt 
+                FROM Posts 
+                WHERE (@Writer IS NULL OR PostWriter=@Writer)
+                AND (@Content IS NULL OR PostContent LIKE CONCAT('%', @Content, '%') ) 
+                ORDER BY PostId DESC 
+                OFFSET (@CntPerPage * (@CurPage - 1)) ROWS 
+                FETCH NEXT @CntPerPage ROWS ONLY";
 
-            // post 조회
-            const string loadQuery = "SELECT * FROM Posts ORDER BY PostId DESC";
-
-            SqlCommand command = new SqlCommand(loadQuery, conn);
-            SqlDataReader reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                posts.Add((reader.GetString(0), reader.GetString(1), reader.GetInt32(2), reader.GetDateTime(3)));
-            }
-            reader.Close();
-            conn.Close();
-
-            return View(posts);
-        }
-
-        public class CommonModel
-        {
-            public string Writer { get; set; }
-            public string Content { get; set; }
-
-        }
-
-        [HttpGet]
-        public ActionResult Search(CommonModel model)
-        {
-            // DB 연결
-            conn.Open();
-
-            // post 조회
-            const string query = "" +
-                "SELECT * " +
-                "FROM Posts " +
-                "WHERE (@Writer IS NULL OR PostWriter=@Writer )" +
-                "AND (@Content IS NULL OR PostContent LIKE CONCAT('%', @Content, '%') )" +
-                "ORDER BY PostId DESC";
             SqlCommand cmd = new SqlCommand(query, conn);
-            cmd.Parameters.Add("@Content", System.Data.SqlDbType.Text).Value = model.Content;
-            cmd.Parameters.Add("@Writer", System.Data.SqlDbType.VarChar, 30).Value = model.Writer;
+
+            cmd.Parameters.Add("@Content", System.Data.SqlDbType.NVarChar, -1).Value = string.IsNullOrWhiteSpace(model.Content) ? (object)DBNull.Value : model.Content;
+            cmd.Parameters.Add("@Writer", System.Data.SqlDbType.NVarChar, 30).Value = string.IsNullOrWhiteSpace(model.Writer) ? (object)DBNull.Value : model.Writer;
+            cmd.Parameters.Add("@CntPerPage", System.Data.SqlDbType.Int).Value = model.CntPerPage;
+            cmd.Parameters.Add("@CurPage", System.Data.SqlDbType.Int).Value = model.CurPage;
 
             SqlDataReader reader = cmd.ExecuteReader();
+
+            model.Posts = new List<PostModel>();
+            int postCnt = 0;
+
             while (reader.Read())
             {
-                posts.Add((reader.GetString(0), reader.GetString(1), reader.GetInt32(2), reader.GetDateTime(3)));
+                postCnt = (int)reader["PostCnt"];
+                model.Posts.Add(new PostModel
+                {
+                    Id = reader.GetInt32(0),
+                    Writer = reader.GetString(1),
+                    Content = reader.GetString(2),
+                    Date = reader.GetDateTime(3)
+                });
             }
+            model.PageCnt = postCnt / model.CntPerPage + (model.Posts.Count % model.CntPerPage > 0 ? 1 : 0);
+
             reader.Close();
             conn.Close();
 
-            return posts;
+            return model;
+        }
+
+        // Index 메인 뷰
+        public ActionResult Index(PostListViewModel model)
+        {
+            return View(LoadPosts(model));
         }
 
         [HttpPost]
-        public bool Write(CommonModel model)
+        public ActionResult Write(WriteModel model)
         {
             conn.Open();
-            DateTime now = DateTime.Now;
-
-            string query = "INSERT INTO Posts(PostContent, PostWriter, PostDate) VALUES (@Content, @Writer, @Date)";
+            string query = "INSERT INTO Posts(PostContent, PostWriter) VALUES (@Content, @Writer)";
             SqlCommand cmd = new SqlCommand(query, conn);
             cmd.Parameters.Add("@Content", System.Data.SqlDbType.Text).Value = model.Content;
             cmd.Parameters.Add("@Writer", System.Data.SqlDbType.VarChar, 30).Value = model.Writer;
-            cmd.Parameters.Add("@Date", System.Data.SqlDbType.DateTime2).Value = now;
             cmd.ExecuteNonQuery();
             conn.Close();
 
-            return true;
+            return PartialView("_PostList", LoadPosts(new PostListViewModel()));
         }
     }
 }
