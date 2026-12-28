@@ -6,6 +6,16 @@
 <main>
     <div id="sticky-box">
         
+        <form action="/Account/Logout" method="post">
+            @Html.AntiForgeryToken()
+
+            <button id="btn-logout"
+                    type="submit"
+                    class="btn btn-outline-secondary btn-sm">
+                로그아웃
+            </button>
+        </form>
+
         <form id="form-search" action="/Home/Index" method="get">
             <p id="header-search" class="header">게시글 검색하기</p>
 
@@ -26,8 +36,8 @@
 
         <form id="form-write">
             <p id="header-write" class="header">게시글 작성하기</p>
-            <input id="input-writer" type="text" name="writer" placeholder="작성자">
-            <input id="input-content" type="text" name="content" placeholder="글">
+            <input id="input-write-writer" type="text" name="writer" placeholder="작성자">
+            <textarea id="input-write-content" name="content" placeholder="글"></textarea>
             <button id="btn-write" type="submit" class="btn btn-outline-secondary btn-sm">작성</button>
         </form>
 
@@ -51,15 +61,19 @@
         }
     });
 
+    document.getElementById("form-write").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.isComposing && e.target.matches("input")) {
+            e.preventDefault();
+        }
+    });
+
     document.getElementById("form-write").addEventListener("submit", async function (e) {
         e.preventDefault();
         const response = await fetch("/Home/Write", {
             method: "POST",
             body: new FormData(this)
         });
-        if (response.ok) {
-            alert("글 작성에 성공했습니다.");
-        } else {
+        if (!response.ok) {
             alert("글 작성에 실패했습니다.");
             return;
         }
@@ -91,7 +105,8 @@
     #form-search {
         padding: 15px;
         display: flex;
-        flex-direction: column;
+        flex-direction: row;
+        align-items: center;
         margin-bottom: 0;
     }
 
@@ -123,19 +138,31 @@
     .header {
         padding: 1px;
         margin: 0;
-        margin-bottom: 20px;
         font-weight: bold;
     }
 
-    #input-writer {
+    #header-search {
+        margin-right: 20px;
+        margin-bottom: 0;
+    }
+
+    #header-write {
+        margin-bottom: 10px;
+    }
+
+    #input-write-writer {
         width: 100px;
         height: 30px;
         margin: 3px
     }
 
-    #input-content {
-        height: 70px;
-        margin: 3px
+    #input-write-content {
+        margin: 3px;
+        min-height: 70px;
+        max-height: 300px;
+        resize: none;
+        field-sizing: content;
+        overflow-y: auto;
     }
 
     #btn-write {

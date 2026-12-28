@@ -9,6 +9,13 @@ namespace Board.Models
         public string Content { get; set; }
 
     }
+    public class PostModel
+    {
+        public string Writer { get; set; }
+        public string Content { get; set; }
+        public int Id { get; set; }
+        public DateTime Date { get; set; }
+    }
 
     public class PostListViewModel
     {
@@ -22,11 +29,5 @@ namespace Board.Models
         public string Content { get; set; } = "";
     }
 
-    public class PostModel
-    {
-        public string Writer { get; set; }
-        public string Content { get; set; }
-        public int Id { get; set; }
-        public DateTime Date { get; set; }
-    }
+
 }

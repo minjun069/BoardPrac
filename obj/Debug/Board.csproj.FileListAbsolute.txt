@@ -322,3 +322,9 @@ C:\projects\BoardPrac\bin\ko\System.Web.WebPages.resources.dll
 C:\projects\BoardPrac\bin\ko\System.Web.WebPages.Deployment.resources.dll
 C:\projects\BoardPrac\bin\ko\System.Web.WebPages.Razor.resources.dll
 C:\projects\BoardPrac\obj\Debug\Board.csproj.Up2Date
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Argon2.dll
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Blake2b.dll
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.SecureArray.dll
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Argon2.xml
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Blake2b.xml
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.SecureArray.xml

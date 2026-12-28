@@ -1,0 +1,163 @@
+﻿@model Board.Models.RegisterModel
+
+<main>
+    <form id="form-register" action="/Account/Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <h2>회원가입</h2>
+
+        <div>
+            <label>아이디</label>
+            <input id="input-id" class="input-register" type="text" name="id" placeholder="ID" value="@(Model == null ? "" : Model.Id)" />
+            <button id="btn-check-id" type="button" class="btn btn-outline-secondary btn-sm">
+                중복확인
+            </button>
+            @Html.ValidationMessageFor(m => m.Id)
+        </div>
+
+        <div>
+            <label>비밀번호</label>
+            <input id="input-pw" class="input-register" type="password" name="password" placeholder="비밀번호" value="@(Model == null ? "" : Model.Password)" />
+        </div>
+
+        <div>
+            <label>비밀번호 확인</label>
+            <input id="input-pw-confirm" class="input-register" type="password" name="passwordConfirm" placeholder="비밀번호 확인" />
+        </div>
+        @Html.ValidationMessageFor(m => m.Password)
+
+        <div>
+            <label>이름</label>
+            <input id="input-name" class="input-register" type="text" name="name" placeholder="이름" value="@(Model == null ? "" : Model.Name)" />
+            @Html.ValidationMessageFor(m => m.PasswordConfirm)
+        </div>
+
+        <button id="btn-register" type="submit" class="btn btn-outline-secondary btn-sm">회원가입</button>
+
+    </form>
+</main>
+
+@Scripts.Render("~/bundles/jquery")
+<script>
+    // 아이디 중복 확인
+    let checkedId = null;
+
+    $("#input-id").on("input", function () {
+        checkedId = null;
+    })
+
+    $("#btn-check-id").on("click", function () {
+        const id = $("#input-id").val();
+
+        if (!id) {
+            alert("아이디를 입력해주세요.");
+            return;
+        }
+
+        if (id.length > 10) {
+            alert("아이디는 10자 이하여야 합니다.");
+            return;
+        }
+
+        $.get("/Account/CheckId", { id })
+            .done(function (result) {
+                if (result) {
+                    alert("이미 사용 중인 아이디입니다.");
+                } else {
+                    alert("사용 가능한 아이디입니다.");
+                    checkedId = id;
+                }
+            })
+            .fail(function () {
+                alert("아이디 중복 확인에 실패했습니다. 다시 시도해주세요.")
+            })
+    })
+
+    // 회원가입 제출
+    $("#form-register").on("submit", function (e) {
+        const id = $("#input-id").val()
+        const name = $("#input-name").val()
+        const pw = $("#input-pw").val()
+        const pw_co = $("#input-pw-confirm").val()
+
+        if (!id.trim() || !pw || !pw_co || !name.trim()) {
+            e.preventDefault();
+            alert("모든 항목을 입력해주세요.");
+            return;
+        }
+
+        if (checkedId !== id) {
+            e.preventDefault();
+            alert("아이디 중복확인을 해주세요.");
+            return;
+        }
+
+        if (pw.length > 20) {
+            alert("비밀번호는 20자 이하여야 합니다.");
+            return;
+        }
+
+        if (pw !== pw_co) {
+            e.preventDefault();
+            alert("비밀번호가 일치하지 않습니다.");
+            return;
+        }
+
+        if (name.length > 5) {
+            alert("이름은 5자 이하여야 합니다.");
+            return;
+        }
+    })
+</script>
+
+
+<style>
+    h2 {
+        margin: 0 0 20px 0;
+    }
+
+    #form-register {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+        margin: 0 auto;
+        border: 1px solid #ccc;
+    }
+
+        #form-register > div {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 15px;
+            margin-bottom: 15px;
+        }
+
+        #form-register label {
+            width: 110px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        #form-register input {
+            width: 180px;
+            flex: 1;
+            min-width: 0;
+        }
+
+    #btn-check-id {
+        flex-shrink: 0;
+    }
+
+    #btn-register {
+        width: 100%;
+        padding: 10px;
+    }
+</style>

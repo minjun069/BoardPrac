@@ -1,0 +1,74 @@
+﻿@model Board.Models.LoginModel
+
+<main>
+    <form id="form-login" action="@Url.Action("Login", "Account")" method="post">
+        @Html.AntiForgeryToken()
+
+        <h2>게시판 로그인</h2>
+
+        <input class="input-login" type="text" name="id" placeholder="ID" value="@(Model == null ? "" : Model.Id)"/>
+        @Html.ValidationMessageFor(m => m.Id)
+
+        <input class="input-login" type="password" name="password" placeholder="비밀번호" value="@(Model == null ? "" : Model.Password)"/>
+        @Html.ValidationMessageFor(m => m.Password)
+
+        <div id="login-features">
+            <div id="checkbox-remember">
+                <input type="checkbox" name="is_remember_id" />
+                <p>ID 기억하기</p>
+            </div>
+
+            <button>아이디/비밀번호 찾기</button>
+        </div>
+        <button id="btn-login" type="submit" class="btn btn-outline-secondary btn-sm">로그인</button>
+        @Html.ValidationSummary(false)
+
+    </form>
+    <a href="@Url.Action("Register", "Account")" id="btn-register" class="btn btn-outline-secondary btn-sm">회원가입</a>
+</main>
+
+<style>
+    #form-login {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .input-login {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    #checkbox-remember {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    #login-features {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    #btn-login {
+        width: 100%;
+        padding: 10px;
+    }
+
+    #btn-register {
+        display: block;
+        max-width: 400px;
+        width: 100%;
+        margin: 10px auto 0;
+        padding: 10px;
+    }
+</style>

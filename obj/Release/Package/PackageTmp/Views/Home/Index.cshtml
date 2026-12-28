@@ -1,0 +1,157 @@
+﻿@using Board.Models
+@model PostListViewModel
+
+<link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.css")" />
+
+<main>
+    <div id="sticky-box">
+        
+        <form id="form-search" action="/Home/Index" method="get">
+            <p id="header-search" class="header">게시글 검색하기</p>
+
+            <div id="box-search">
+                <label>작성자</label>
+                <input id="input-search-writer" type="text" name="writer" value="@Model.Writer" />
+
+                <label>글</label>
+                <input id="input-search-content" type="text" name="content" value="@Model.Content" />
+
+                <button id="btn-search" type="submit" class="btn btn-outline-secondary btn-sm">
+                    검색
+                </button>
+            </div>
+        </form>
+
+        <hr />
+
+        <form id="form-write">
+            <p id="header-write" class="header">게시글 작성하기</p>
+            <input id="input-write-writer" type="text" name="writer" placeholder="작성자">
+            <textarea id="input-write-content" name="content" placeholder="글"></textarea>
+            <button id="btn-write" type="submit" class="btn btn-outline-secondary btn-sm">작성</button>
+        </form>
+
+    </div>
+
+    <section id="posts">
+        @Html.Partial("_PostList", Model)
+    </section>
+
+</main>
+
+<script>
+    document.getElementById("form-search").addEventListener("submit", function (e) {
+        if (e.submitter?.name !== "curpage") return;
+
+        const target_page = e.submitter.value;
+        if (target_page < 1 || target_page > @Model.PageCnt) {
+            e.preventDefault()
+            alert("페이지 범위를 벗어났습니다.");
+            return;
+        }
+    });
+
+    document.getElementById("form-write").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.isComposing && e.target.matches("input")) {
+            e.preventDefault();
+        }
+    });
+
+    document.getElementById("form-write").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const response = await fetch("/Home/Write", {
+            method: "POST",
+            body: new FormData(this)
+        });
+        if (!response.ok) {
+            alert("글 작성에 실패했습니다.");
+            return;
+        }
+        // 페이지 이동 없이 PostList만 PartialView로 업데이트
+        const result = await response.text();
+        document.getElementById("posts").innerHTML = result;
+        this.reset();
+    });
+</script>
+
+<style>
+    main {
+        width: 65%;
+        margin: 0 auto;
+    }
+
+    hr {
+        margin: 5px;
+    }
+
+    #sticky-box {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background-color: white;
+        border: 2px solid;
+    }
+
+    #form-search {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+
+    #box-search {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+    }
+
+    #input-search-writer {
+        height: 30px;
+        width: 50px;
+        margin-left: 5px;
+        margin-right: 20px;
+    }
+
+    #input-search-content {
+        height: 30px;
+        margin-left: 5px;
+    }
+
+    #form-write {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0;
+    }
+
+    .header {
+        padding: 1px;
+        margin: 0;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    #input-write-writer {
+        width: 100px;
+        height: 30px;
+        margin: 3px
+    }
+
+    #input-write-content {
+        margin: 3px;
+        min-height: 70px;
+        max-height: 300px;
+        resize: none;
+        field-sizing: content;
+        overflow-y: auto;
+    }
+
+    #btn-write {
+        margin-top: 10px;
+        width: 50px
+    }
+
+    #btn-search {
+        margin-left: 10px;
+    }
+</style>
