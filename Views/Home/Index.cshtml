@@ -9,55 +9,48 @@
     var cookieModel = JsonConvert.DeserializeObject<CookieModel>(userData);
 }
 
-<link rel="stylesheet" href="@Url.Content("~/Content/bootstrap.css")" />
-
 <main>
-    <div id="sticky-box">
-
-        <div id="status-bar">
-            <p>@cookieModel.UserName 님 환영합니다.</p>
-            <form action="/Account/Logout" method="post">
-                @Html.AntiForgeryToken()
-
-                <button id="btn-logout"
-                        type="submit"
-                        class="btn btn-outline-secondary btn-sm">
-                    로그아웃
-                </button>
-            </form>
-        </div>
-
-        <hr />
-
+    <section id="section-search">
         <form id="form-search" action="/Home/Index" method="get">
             <p id="header-search" class="header">게시글 검색하기</p>
 
-            <div id="box-search">
-                <label>작성자</label>
-                <input id="input-search-writer" type="text" name="writer" value="@Model.Writer" />
+            <label class="label-search">작성자</label>
+            <input id="input-search-writer" type="text" name="writer" value="@Model.Writer" />
 
-                <label>글</label>
-                <input id="input-search-content" type="text" name="content" value="@Model.Content" />
+            <label class="label-search">글</label>
+            <textarea id="input-search-content" type="text" name="content">@Model.Content</textarea>
 
-                <button id="btn-search" type="submit" class="btn btn-outline-secondary btn-sm">
-                    검색
-                </button>
-            </div>
+            <button id="btn-search" type="submit" class="btn btn-outline-secondary btn-sm">
+                검색
+            </button>
         </form>
+    </section>
 
-        <hr />
+    <section id="section-posts">
+        <div id="sticky-box">
+            <form id="form-write">
+                <textarea id="input-write-content" name="postContent" placeholder="게시글을 작성하세요."></textarea>
+                <button id="btn-write" type="submit" class="btn btn-outline-secondary btn-sm">작성</button>
+            </form>
+        </div>
 
-        <form id="form-write">
-            <p id="header-write" class="header">게시글 작성하기</p>
-            <input id="input-write-writer" type="text" name="writer" value="@cookieModel.UserName" hidden>
-            <textarea id="input-write-content" name="content" placeholder="글"></textarea>
-            <button id="btn-write" type="submit" class="btn btn-outline-secondary btn-sm">작성</button>
+        <div id="posts">
+            @Html.Partial("_PostList", Model)
+        </div>
+    </section>
+
+    
+    <section id="section-userinfo">
+        <p>@cookieModel.UserName 님 환영합니다.</p>
+        <form action="/Account/Logout" method="post">
+            @Html.AntiForgeryToken()
+
+            <button id="btn-logout"
+                    type="submit"
+                    class="btn btn-outline-secondary btn-sm">
+                로그아웃
+            </button>
         </form>
-
-    </div>
-
-    <section id="posts">
-        @Html.Partial("_PostList", Model)
     </section>
 
 </main>
@@ -66,11 +59,20 @@
     document.getElementById("form-search").addEventListener("submit", function (e) {
         if (e.submitter?.name !== "curpage") return;
 
-        const target_page = e.submitter.value;
-        if (target_page < 1 || target_page > @Model.PageCnt) {
+        const target_page = Number(e.submitter.value);
+        const pageCnt = Number(document.getElementById("btn-page-final").value);
+
+        if (target_page < 1 || target_page > pageCnt) {
             e.preventDefault()
             alert("페이지 범위를 벗어났습니다.");
             return;
+        }
+    });
+
+    document.getElementById("input-search-content").addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.isComposing) {
+            e.preventDefault();
+            this.form.requestSubmit();
         }
     });
 
@@ -95,12 +97,59 @@
         document.getElementById("posts").innerHTML = result;
         this.reset();
     });
+
+    // 댓글 작성 버튼 클릭 시 댓글 작성 폼 생성
+    $("#posts").on("click", ".btn-add-comment", function () {
+        const post = $(this).closest(".post-comment");
+        const postId = post.data("post-id");
+        const commentWrite = post.find(".div-comment-write");
+
+        // 이미 댓글 작성 폼이 존재하면 생성하지 않음
+        if (commentWrite.find(".form-comment").length > 0) {
+            return;
+        }
+
+        const commentForm = `
+            <form class="form-comment">
+                <input type="hidden" name="PostId" value="${postId}">
+                <textarea class="textarea-comment" name="commentContent"></textarea>
+                <button class="btn btn-outline-secondary btn-sm btn-submit-comment" type="submit">등록</button>
+                <button class="btn btn-outline-secondary btn-sm btn-cancel-comment" type="button">취소</button>
+            </form>
+        `;
+        commentWrite.append(commentForm);
+    });
+
+    // 댓글 작성 취소 버튼 클릭 시 폼 제거
+    $("#posts").on("click", ".btn-cancel-comment", function () {
+        $(this).closest(".form-comment").remove();
+    });
+
+    // 댓글 작성 폼 제출
+    $("#posts").on("submit", ".form-comment", function (e) {
+        e.preventDefault();
+
+        const form = $(this);
+        const post = $(this).closest(".post-comment");
+
+        $.post("/Home/Comment", $(this).serialize())
+            .done(function (result) {
+                // 해당 게시글의 댓글 목록만 Partial View로 갱신
+                post.find(".comments").html(result);
+                form.remove();
+            })
+            .fail(function () {
+                alert("글 작성에 실패했습니다.");
+            });
+    });
 </script>
 
 <style>
     main {
         width: 65%;
-        margin: 0 auto;
+        margin: 40px auto;
+        display: flex;
+        flex-direction: row;
     }
 
     hr {
@@ -110,46 +159,74 @@
     p {
         margin: 0;
     }
-    #status-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px;
-        margin-bottom: 0px;
-    }
 
-    #sticky-box {
+    /*검색 섹션*/
+    #section-search {
+        min-width: 25px;
+        width: 15%;
+        height: 100%;
+
+        margin-right: 10px;
+        padding: 15px;
+
         position: sticky;
         top: 0;
-        width: 100%;
-        background-color: white;
-        border: 2px solid;
+
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 12px;
     }
 
     #form-search {
-        padding: 15px;
         display: flex;
-        flex-direction: row;
-        align-items: center;
-        margin-bottom: 0;
+        flex-direction: column;
     }
 
-    #box-search {
-        display: flex;
-        align-items: center;
-        flex-direction: row;
+    #header-search {
+        padding: 1px;
+        margin: 0;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .label-search {
+        margin-bottom: 10px;
     }
 
     #input-search-writer {
         height: 30px;
         width: 50px;
-        margin-left: 5px;
-        margin-right: 20px;
+        margin-bottom: 10px;
     }
 
     #input-search-content {
-        height: 30px;
-        margin-left: 5px;
+        min-height: 70px;
+        max-height: 300px;
+        resize: none;
+        field-sizing: content;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+    }
+
+    #btn-search {
+        width: 50px;
+        margin: 15px 0 5px auto;
+    }
+
+    /*본문 섹션*/
+    #section-posts {
+        width: 70%;
+        margin-right: 10px;
+    }
+
+    /*본문 - 게시글 작성 폼*/
+    #sticky-box {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background-color: white;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 12px;
+        margin-bottom: 20px;
     }
 
     #form-write {
@@ -159,18 +236,10 @@
         margin-bottom: 0;
     }
 
-    .header {
+    #header-write {
         padding: 1px;
         margin: 0;
         font-weight: bold;
-    }
-
-    #header-search {
-        margin-right: 20px;
-        margin-bottom: 0;
-    }
-
-    #header-write {
         margin-bottom: 10px;
     }
 
@@ -181,20 +250,75 @@
     }
 
     #input-write-content {
+        width: 100%;
         margin: 3px;
         min-height: 70px;
         max-height: 300px;
         resize: none;
         field-sizing: content;
         overflow-y: auto;
+        border: 0;
     }
 
     #btn-write {
-        margin-top: 10px;
-        width: 50px
+        width: 50px;
+        margin: 10px 0 5px auto;
     }
 
-    #btn-search {
-        margin-left: 10px;
+    /*본문 - 게시글 목록*/
+    #posts {
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 12px;
+    }
+
+    #select-cnt {
+        display: block;
+        margin: 15px 0 5px auto;
+    }
+
+    #page-btns {
+        width: 100%;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+    }
+
+    .btn-page {
+        margin: 3px;
+    }
+
+    .post {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 30px;
+        align-content: flex-start;
+    }
+
+    .comments {
+        background-color: #f6fafe;
+        padding-left: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        margin-bottom: 10px;
+    }
+
+    .comment {
+        display: flex;
+        flex-direction: column;
+        margin: 15px;
+    }
+
+    /*정보 섹션*/
+    #section-userinfo {
+        width: 15%;
+    }
+
+    #status-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        margin-bottom: 0px;
     }
 </style>

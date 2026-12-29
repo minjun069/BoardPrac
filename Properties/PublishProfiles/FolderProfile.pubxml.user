@@ -3,7 +3,7 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>C:\inetpub\Board</_PublishTargetUrl>
-    <History>False|2026-12-29T01:24:07.8964540Z||;False|2026-12-29T10:22:52.8013470+09:00||;False|2026-12-29T10:22:23.1047014+09:00||;True|2026-12-28T10:56:28.3665382+09:00||;True|2026-12-28T10:53:38.1033400+09:00||;True|2026-12-28T09:46:14.1941154+09:00||;False|2026-12-28T09:44:06.7526540+09:00||;False|2026-12-28T09:43:28.2241495+09:00||;</History>
+    <History>True|2026-12-29T08:49:11.1750712Z||;False|2026-12-29T17:48:04.6593354+09:00||;False|2026-12-29T10:24:07.8964540+09:00||;False|2026-12-29T10:22:52.8013470+09:00||;False|2026-12-29T10:22:23.1047014+09:00||;True|2026-12-28T10:56:28.3665382+09:00||;True|2026-12-28T10:53:38.1033400+09:00||;True|2026-12-28T09:46:14.1941154+09:00||;False|2026-12-28T09:44:06.7526540+09:00||;False|2026-12-28T09:43:28.2241495+09:00||;</History>
     <LastFailureDetails />
   </PropertyGroup>
   <ItemGroup>
@@ -14,10 +14,10 @@
       <publishTime>09/10/2013 16:29:20</publishTime>
     </File>
     <File Include="bin/Board.dll">
-      <publishTime>12/29/2026 10:25:19</publishTime>
+      <publishTime>12/29/2026 17:49:10</publishTime>
     </File>
     <File Include="bin/Board.pdb">
-      <publishTime>12/29/2026 10:25:19</publishTime>
+      <publishTime>12/29/2026 17:49:10</publishTime>
     </File>
     <File Include="bin/cs/Microsoft.Data.SqlClient.Extensions.Abstractions.resources.dll">
       <publishTime>11/27/2026 01:44:52</publishTime>
@@ -578,7 +578,7 @@
       <publishTime>12/28/2026 17:57:38</publishTime>
     </File>
     <File Include="Views/Account/Register.cshtml">
-      <publishTime>12/29/2026 10:23:56</publishTime>
+      <publishTime>12/29/2026 12:23:34</publishTime>
     </File>
     <File Include="Views/Home/About.cshtml">
       <publishTime>12/24/2026 13:47:25</publishTime>
@@ -587,25 +587,28 @@
       <publishTime>12/24/2026 13:47:25</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>12/29/2026 10:23:52</publishTime>
+      <publishTime>12/29/2026 17:48:34</publishTime>
+    </File>
+    <File Include="Views/Home/_CommentList.cshtml">
+      <publishTime>12/29/2026 17:48:37</publishTime>
     </File>
     <File Include="Views/Home/_PostList.cshtml">
-      <publishTime>12/28/2026 10:41:26</publishTime>
+      <publishTime>12/29/2026 17:48:35</publishTime>
     </File>
     <File Include="Views/Shared/Error.cshtml">
       <publishTime>12/24/2026 13:47:25</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>12/24/2026 13:47:25</publishTime>
+      <publishTime>12/29/2026 12:26:51</publishTime>
     </File>
     <File Include="Views/Web.config">
       <publishTime>12/24/2026 13:47:25</publishTime>
     </File>
     <File Include="Views/_ViewStart.cshtml">
-      <publishTime>12/24/2026 16:30:15</publishTime>
+      <publishTime>12/29/2026 12:26:59</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>12/29/2026 10:22:22</publishTime>
+      <publishTime>12/29/2026 17:48:04</publishTime>
     </File>
   </ItemGroup>
 </Project>

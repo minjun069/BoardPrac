@@ -7,6 +7,7 @@
     int endPage = Math.Min(startPage + 9, Model.PageCnt);
 }
 
+@*<div id="posts"> 내 Partial View*@
 <select id="select-cnt" form="form-search" name="cntperpage" onchange="this.form.submit()">
     @foreach (var cnt in new[] { 20, 10, 5 })
     {
@@ -14,56 +15,39 @@
     }
 </select>
 
-
 @foreach (var post in Model.Posts)
-    {
-        <div class="border-bottom px-3 py-4 bg-white">
-            <div id="post" class="d-flex align-items-center gap-2">
-
-                <span class="fw-semibold">
-                    @post.Writer
-                </span>
-
-                <span class="small text-muted">
-                    @post.Date.ToString("yyyy-MM-dd tt h:mm")
-                </span>
-
+{
+        //게시글
+        <div class="post-comment border-bottom px-3 py-4 bg-white" data-post-id="@post.Id">
+            <div class="post d-flex gap-2">
+                <div>
+                    <span class="fw-semibold">@post.Writer</span>
+                    <span class="small text-muted">@post.Date.ToString("yyyy-MM-dd tt h:mm")</span>
+                </div>
+                <p class="mt-3 mb-0 lh-base text-break" style="white-space: pre-wrap;">@post.Content</p>
             </div>
 
-            <p class="mt-3 mb-0 lh-base text-break" style="white-space: pre-wrap;">@post.Content</p>
+            <div class="comments">
+                @Html.Partial("_CommentList", post.Comments)
+            </div>
+
+            <button class="btn-add-comment btn btn-outline-secondary btn-sm">댓글 작성하기</button>
+            <div class="div-comment-write"></div>
+
         </div>
-    }
-    
+}
 
 <div id="page-btns">
-    <button id="btn-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value=1>처음</button>
-    <button id="btn-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@(curPage - 1)">이전</button>
+    <button id="btn-page-first" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value=1>처음</button>
+    <button id="btn-page-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@(curPage - 1)">이전</button>
     @for (int i = startPage; i <= endPage; i++)
     {
-        <button class="btn btn-outline-secondary btn-sm btn-page @(i == curPage ? "active" : "")" form="form-search" name="curpage" value="@i">@i</button>
+        <button class="btn-page btn btn-outline-secondary btn-sm @(i == curPage ? "active" : "")" form="form-search" name="curpage" value="@i">@i</button>
     }
-    <button id="btn-next" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@(curPage + 1)">다음</button>
-    <button id="btn-prev" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@Model.PageCnt">마지막</button>
+    <button id="btn-page-next" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@(curPage + 1)">다음</button>
+    <button id="btn-page-final" class="btn btn-outline-secondary btn-sm btn-page" form="form-search" name="curpage" value="@Model.PageCnt">마지막</button>
 </div>
 
+<script>
 
-
-    <style>
-        #select-cnt {
-            display: block;
-            margin: 5px 0 5px auto;
-        }
-
-        #page-btns {
-            width: 100%;
-            margin-top: 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: row;
-        }
-
-        .btn-page {
-            margin: 3px;
-        }
-    </style>
+</script>

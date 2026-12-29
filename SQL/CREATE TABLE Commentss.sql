@@ -1,0 +1,16 @@
+CREATE TABLE Comments (
+	CommentId INT IDENTITY(1,1) PRIMARY KEY,
+	CommentContent NVARCHAR(MAX) NOT NULL,
+	CommentDate DATETIME2 DEFAULT SYSDATETIME(),
+	PostId INT NOT NULL,
+	UserIdx INT NOT NULL,
+	
+	CONSTRAINT FK_Comments_Posts
+		FOREIGN KEY (PostId)
+		REFERENCES Posts(PostId) 
+		ON DELETE CASCADE,
+
+	CONSTRAINT FK_Comments_Users
+		FOREIGN KEY (UserIdx)
+		REFERENCES Users(UserIdx)
+);
