@@ -160,3 +160,9 @@ C:\Users\JJ\source\repos\Board\obj\Release\Board.csproj.CoreCompileInputs.cache
 C:\Users\JJ\source\repos\Board\obj\Release\Board.csproj.Up2Date
 C:\Users\JJ\source\repos\Board\obj\Release\Board.dll
 C:\Users\JJ\source\repos\Board\obj\Release\Board.pdb
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Argon2.dll
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Blake2b.dll
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.SecureArray.dll
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Argon2.xml
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.Blake2b.xml
+C:\Users\JJ\source\repos\Board\bin\Isopoh.Cryptography.SecureArray.xml

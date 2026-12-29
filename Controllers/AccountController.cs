@@ -1,12 +1,13 @@
 ﻿using System;
+using System.Drawing.Drawing2D;
 using System.Web;
 using System.Web.Mvc;
-using Board.Models;
-using Microsoft.Data.SqlClient;
-
 using System.Web.Security;
-using Isopoh.Cryptography.Argon2;
 using System.Web.UI.WebControls;
+using Board.Models;
+using Isopoh.Cryptography.Argon2;
+using Microsoft.Data.SqlClient;
+using Newtonsoft.Json;
 
 namespace Board.Controllers
 {
@@ -45,9 +46,12 @@ namespace Board.Controllers
                 return View("Index", model);
 
             bool loginResult = false;
-            string passwordHash;
 
-            string query = "SELECT UserPassword, UserName FROM Users WHERE UserId = @Id";
+            string passwordHash = null;
+            CookieModel cookieModel = null;
+            int userIdx = -1;
+
+            string query = "SELECT UserIdx, UserPassword, UserName FROM Users WHERE UserId = @Id";
 
             using (SqlConnection conn = new SqlConnection(connStr))
             using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -55,22 +59,28 @@ namespace Board.Controllers
                 conn.Open();
                 cmd.Parameters.Add("@Id", System.Data.SqlDbType.NVarChar, 30).Value = model.Id;
 
-                using (SqlDataReader reader = cmd.Exe)
-                    passwordHash = cmd.ExecuteScalar() as string;
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        passwordHash = reader["UserPassword"].ToString();
+                        userIdx = Convert.ToInt32(reader["UserIdx"]);
+                        cookieModel = new CookieModel
+                        {
+                            UserId = model.Id,
+                            UserName = reader["UserName"].ToString()
+                        };
+                    }
+                }
             }
-
-            
 
             loginResult = passwordHash != null && Argon2.Verify(passwordHash, model.Password);
 
             if (loginResult) {
                 // 로그인 성공 시, 인증 쿠키 발급
-                var cookie = FormsAuthentication.GetAuthCookie(model.Id, false);
-                var ticket = new FormsAuthenticationTicket(
-                    version: 2,
-                    name: model.Id,
+                string userData = JsonConvert.SerializeObject(cookieModel);
+                SetAuthCookie(userIdx, userData);
 
-                );
                 // 메인 페이지 이동
                 return RedirectToAction("Index", "Home");
             }
@@ -138,7 +148,7 @@ namespace Board.Controllers
             }
         }
 
-        [HttpGet] // 해당 Action이 GET 요청만 받도록 제한
+        [HttpGet]
         public JsonResult CheckId(string id)
         {
             const string query = @"
@@ -161,9 +171,23 @@ namespace Board.Controllers
             }
         }
 
-        public ActionResult FindPassword()
+        private void SetAuthCookie(int userIdx, string userData)
         {
-            return View();
+            var cookie = FormsAuthentication.GetAuthCookie(userIdx.ToString(), false);
+            var original = FormsAuthentication.Decrypt(cookie.Value);
+
+            var ticket = new FormsAuthenticationTicket(
+                original.Version,
+                original.Name,
+                original.IssueDate,
+                original.Expiration,
+                original.IsPersistent,
+                userData,
+                original.CookiePath
+            );
+
+            cookie.Value = FormsAuthentication.Encrypt(ticket);
+            Response.Cookies.Add(cookie);
         }
     }
 }

@@ -30,4 +30,11 @@ namespace Board.Models
         [Required(ErrorMessage = "비밀번호를 입력해주세요.")]
         public string Password { get; set; }
     }
+
+    public class CookieModel
+    {
+        public string UserId { get; set; }
+        public string UserName { get; set; }
+        
+    }
 }
